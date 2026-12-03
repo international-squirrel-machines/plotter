@@ -39,6 +39,12 @@ VID/PID **0x1209 / 0x0010**.
 | BTN_HOME/STOP/PWR | 11–13 | GP9–11 |
 | USB | 16–17 | DM/DP |
 
+### Offline stroke planning
+
+The host reference in `stroke_plan.py` takes integer micrometer coordinates within a caller-supplied bed. The origin is the lower-left corner of the logical drawing surface, and both bed edges are inclusive. Each stroke needs at least two points.
+
+`plan_strokes(strokes, bed)` validates the entire job before returning waypoints. It produces a lifted-pen move to each start, lowers the pen there, visits the remaining points, and raises the pen at the end. Waypoints describe the desired pen state at each position. The planner has no device I/O. Motion interpolation, homing, timing and USB command framing remain outside this host contract.
+
 ## Related
 
 - [#6](https://github.com/squirelworks/international-squirrel-machines/issues/6)
