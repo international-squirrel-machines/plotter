@@ -12,6 +12,32 @@ permissions:
   contents: read
 
 jobs:
+  host-stroke-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: squirelworks/international-squirrel-machines
+          ref: 98f5c515602d6a5f3428cb543b7c2596f46ca887
+          path: .deps/source
+          sparse-checkout: plotter
+          persist-credentials: false
+      - name: Compare the host planner
+        run: |
+          mkdir -p artifacts
+          cmp .deps/source/plotter/stroke_plan.py stroke_plan.py
+          PYTHONPATH=.deps/source/plotter python3 -B .github/check-stroke-plan.py > artifacts/source-strokes.json
+          PYTHONPATH=. python3 -B .github/check-stroke-plan.py > artifacts/destination-strokes.json
+          diff -u artifacts/source-strokes.json artifacts/destination-strokes.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: plotter-host-stroke-parity
+          path: artifacts
+          if-no-files-found: error
   parity:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
