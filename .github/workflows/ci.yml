@@ -175,12 +175,19 @@ jobs:
       - name: Stage tools/, scripts/, common/ (relative)
         run: |
           set -euo pipefail
+          # Overlay scripts/ (device tree already has a real scripts/ dir).
           ln -sfn .deps/library common
           ln -sfn library .deps/common
+          device_gen="$(mktemp)"
+          cp scripts/build_plotter.py "$device_gen"
+          rm -rf scripts
           ln -sfn .deps/build-tools scripts
+          cp "$device_gen" scripts/build_plotter.py
+          rm -f "$device_gen"
           ln -sfn .deps/cad-verifier tools
           test -f tools/cad_verify.py
           test -f scripts/ci_kicad_container.sh
+          test -f scripts/build_plotter.py
           test -d common/kicad
           test -f .deps/common/kicad/ISM.kicad_sym
           test "$(git -C .deps/library rev-parse HEAD)" = "$LIBRARY_REF"
@@ -275,12 +282,19 @@ jobs:
       - name: Stage tools/, scripts/, common/ (relative)
         run: |
           set -euo pipefail
+          # Overlay scripts/ (device tree already has a real scripts/ dir).
           ln -sfn .deps/library common
           ln -sfn library .deps/common
+          device_gen="$(mktemp)"
+          cp scripts/build_plotter.py "$device_gen"
+          rm -rf scripts
           ln -sfn .deps/build-tools scripts
+          cp "$device_gen" scripts/build_plotter.py
+          rm -f "$device_gen"
           ln -sfn .deps/cad-verifier tools
           test -f tools/cad_verify.py
           test -f scripts/ci_check_project.sh
+          test -f scripts/build_plotter.py
           test -d common/kicad
           readlink .deps/common
       - name: Install tools for project
