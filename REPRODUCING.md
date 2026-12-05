@@ -1,6 +1,6 @@
 # Reproducing the ISM Plotter
 
-The source baseline is [monorepo revision 1e7f6c93](https://github.com/squirelworks/international-squirrel-machines/tree/1e7f6c93bb9fa88a6060b67d5cb8532861da5914/plotter). The standalone generator lives in `scripts/build_plotter.py`. It consumes the shared KiCad library (`ism-kicad-library`) and Python build helpers (`ism-hardware-build-tools`).
+The standalone generator lives in `scripts/build_plotter.py`. It consumes the shared KiCad library (`ism-kicad-library`) and Python build helpers (`ism-hardware-build-tools`).
 
 Pinned tips used by CI:
 
@@ -18,4 +18,4 @@ Local reproduction:
    - `ln -sfn .deps/cad-verifier tools` when running `tools/cad_verify.py`
 3. `python3 scripts/build_plotter.py` — expects ERC 0 / DRC 0.
 4. Firmware: `cd firmware && mkdir -p build && cd build && cmake .. && make -j`
-5. Mechanical: `cd shell && ./export.sh` (OpenSCAD). The export preserves the STL geometry and STEP placeholders from the source baseline.
+5. Mechanical: `cd shell && ./export.sh` (OpenSCAD). The export preserves the STL geometry and STEP placeholders from the committed mechanical scaffolds.
